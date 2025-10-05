@@ -1,97 +1,269 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# Inventory Management System
 
-# Getting Started
+A comprehensive React Native mobile application for managing inventory, customers, and sales transactions with SQLite database integration.
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+## Features
 
-## Step 1: Start Metro
+### 🔐 Authentication
+- Secure login system with email/password validation
+- Local authentication (no backend required)
+- Demo credentials provided for testing
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
+### 📊 Dashboard
+- Real-time statistics overview
+- Total items, invoices, and customers count
+- Quick navigation to all major features
+- Professional business-style interface
 
-To start the Metro dev server, run the following command from the root of your React Native project:
+### 📦 Item Management
+- **Add Items**: Create new inventory items with name, category, price, and quantity
+- **Item List**: View all items with search functionality
+- **Categories**: Manage item categories (add/edit/delete)
+- **Inventory**: Stock monitoring with low stock alerts and total value calculations
 
-```sh
-# Using npm
-npm start
+### 👥 Customer Management
+- Add, edit, and delete customer information
+- Customer details include name, phone, and optional email
+- Search and filter customers
+- Customer data linked to invoices
 
-# OR using Yarn
-yarn start
+### 💰 Transaction System
+- **Invoice List**: View all sales invoices with customer information
+- **Create Invoice**: Comprehensive invoice creation with:
+  - Customer selection
+  - Date picker for invoice date
+  - Auto-generated invoice numbers
+  - Category-based item selection
+  - Quantity and price management
+  - Automatic calculations (subtotal, VAT 15%, total)
+  - Real-time inventory updates
+
+### 🎨 UI/UX Features
+- Clean, professional business design
+- Intuitive navigation with drawer menu
+- Responsive layouts for different screen sizes
+- Loading states and error handling
+- Pull-to-refresh functionality
+- Search and filter capabilities
+
+## Technical Stack
+
+- **React Native 0.81.4** - Cross-platform mobile development
+- **TypeScript** - Type-safe development
+- **React Navigation** - Screen navigation and routing
+- **SQLite** - Local database storage
+- **AsyncStorage** - User session management
+- **React Native Picker** - Dropdown selections
+- **React Native Date Picker** - Date selection
+
+## Installation & Setup
+
+### Prerequisites
+- Node.js (>=20)
+- React Native development environment
+- Android Studio (for Android development)
+- Xcode (for iOS development, macOS only)
+
+### 1. Clone the Repository
+```bash
+git clone <repository-url>
+cd Inventory
 ```
 
-## Step 2: Build and run your app
+### 2. Install Dependencies
+```bash
+npm install
+```
 
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
+### 3. iOS Setup (macOS only)
+```bash
+cd ios
+pod install
+cd ..
+```
 
-### Android
+### 4. Run the Application
 
-```sh
-# Using npm
+#### Android
+```bash
 npm run android
-
-# OR using Yarn
-yarn android
 ```
 
-### iOS
-
-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
-
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
-
-```sh
-bundle install
-```
-
-Then, and every time you update your native dependencies, run:
-
-```sh
-bundle exec pod install
-```
-
-For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
-
-```sh
-# Using npm
+#### iOS (macOS only)
+```bash
 npm run ios
-
-# OR using Yarn
-yarn ios
 ```
 
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
+### 5. Start Metro Bundler
+```bash
+npm start
+```
 
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
+## Demo Credentials
 
-## Step 3: Modify your app
+Use these credentials to login to the application:
 
-Now that you have successfully run the app, let's make changes!
+- **Email**: admin@inventory.com
+- **Password**: admin123
 
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
+## Database Schema
 
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
+The application uses SQLite with the following tables:
 
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
+### Categories
+- `id` (Primary Key)
+- `name` (Unique)
+- `created_at`
 
-## Congratulations! :tada:
+### Items
+- `id` (Primary Key)
+- `name`
+- `category_id` (Foreign Key)
+- `price`
+- `quantity`
+- `created_at`
+- `updated_at`
 
-You've successfully run and modified your React Native App. :partying_face:
+### Customers
+- `id` (Primary Key)
+- `name`
+- `phone`
+- `email` (Optional)
+- `created_at`
+- `updated_at`
 
-### Now what?
+### Invoices
+- `id` (Primary Key)
+- `invoice_number` (Unique)
+- `customer_id` (Foreign Key)
+- `invoice_date`
+- `subtotal`
+- `vat_amount`
+- `total_amount`
+- `created_at`
+- `updated_at`
 
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
+### Invoice Items
+- `id` (Primary Key)
+- `invoice_id` (Foreign Key)
+- `item_id` (Foreign Key)
+- `quantity`
+- `price`
+- `extended_amount`
+- `created_at`
 
-# Troubleshooting
+## Key Features Implementation
 
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
+### Invoice Calculations
+- **Subtotal**: Sum of all item extended amounts
+- **VAT**: 15% of subtotal
+- **Total**: Subtotal + VAT
+- **Real-time updates**: Calculations update automatically as items are added/modified
 
-# Learn More
+### Inventory Management
+- **Stock tracking**: Real-time quantity updates
+- **Low stock alerts**: Items with quantity ≤ 5 are flagged
+- **Out of stock indicators**: Items with 0 quantity
+- **Total value calculations**: Quantity × Price for each item
 
-To learn more about React Native, take a look at the following resources:
+### Data Validation
+- **Email validation**: Proper email format checking
+- **Required field validation**: All mandatory fields must be filled
+- **Numeric validation**: Price and quantity must be valid numbers
+- **Duplicate prevention**: Unique constraints on critical fields
 
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+## File Structure
+
+```
+src/
+├── context/
+│   └── AuthContext.tsx          # Authentication state management
+├── navigation/
+│   └── AppNavigator.tsx         # Navigation configuration
+├── screens/
+│   ├── LoginScreen.tsx          # User authentication
+│   ├── HomeScreen.tsx           # Dashboard with statistics
+│   ├── ItemListScreen.tsx       # Item management
+│   ├── AddItemScreen.tsx        # Add new items
+│   ├── EditItemScreen.tsx       # Edit existing items
+│   ├── CategoryListScreen.tsx   # Category management
+│   ├── InventoryScreen.tsx      # Stock monitoring
+│   ├── CustomerListScreen.tsx   # Customer management
+│   ├── AddCustomerScreen.tsx    # Add new customers
+│   ├── EditCustomerScreen.tsx   # Edit existing customers
+│   ├── InvoiceListScreen.tsx    # Invoice listing
+│   └── CreateInvoiceScreen.tsx  # Invoice creation
+└── services/
+    ├── database.ts              # SQLite database operations
+    └── auth.ts                  # Authentication logic
+```
+
+## Usage Guide
+
+### Getting Started
+1. Launch the app and login with demo credentials
+2. Navigate through the dashboard to see overview statistics
+3. Add some categories and items to build your inventory
+4. Create customer records for your clients
+5. Generate invoices to track sales
+
+### Managing Inventory
+1. Go to **Categories** to add item categories
+2. Use **Add Item** to create new inventory items
+3. Check **Inventory** for stock levels and values
+4. Use **Items** list to edit or delete items
+
+### Processing Sales
+1. Navigate to **Create Invoice**
+2. Select a customer and set invoice date
+3. Add items by category and set quantities
+4. Review automatic calculations
+5. Save the invoice (inventory will be updated automatically)
+
+### Monitoring Business
+1. Check **Dashboard** for key metrics
+2. Review **Invoice List** for sales history
+3. Monitor **Inventory** for stock levels
+4. Manage **Customers** for client information
+
+## Development Notes
+
+- All data is stored locally using SQLite
+- The app works offline without internet connection
+- Database is initialized with default categories on first run
+- Invoice numbers are auto-generated with timestamp and random number
+- VAT rate is set to 15% (configurable in code)
+- All CRUD operations include proper error handling
+
+## Troubleshooting
+
+### Common Issues
+
+1. **Metro bundler issues**: Clear cache with `npx react-native start --reset-cache`
+2. **Android build issues**: Clean project with `cd android && ./gradlew clean`
+3. **iOS build issues**: Clean build folder in Xcode or run `cd ios && xcodebuild clean`
+4. **Database errors**: The app will create a new database if initialization fails
+
+### Performance Tips
+- Use search functionality to filter large lists
+- Refresh data using pull-to-refresh gestures
+- Close and reopen the app if experiencing slow performance
+
+## Future Enhancements
+
+Potential improvements for future versions:
+- Barcode scanning for items
+- Export functionality (PDF invoices, CSV reports)
+- Multi-currency support
+- Advanced reporting and analytics
+- Cloud backup and sync
+- User roles and permissions
+- Inventory alerts and notifications
+
+## License
+
+This project is created for educational and demonstration purposes.
+
+## Support
+
+For technical support or questions about the implementation, please refer to the code comments and documentation within the source files.
