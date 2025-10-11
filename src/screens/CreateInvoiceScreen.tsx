@@ -16,10 +16,10 @@ import { Picker } from '@react-native-picker/picker';
 import DateTimePicker from '@react-native-community/datetimepicker';
 import { useNavigation } from '@react-navigation/native';
 import { StackNavigationProp } from '@react-navigation/stack';
-import { MainDrawerParamList } from '../navigation/AppNavigator';
+import { RootStackParamList } from '../navigation/AppNavigator';
 import databaseService, { Customer, Category, Item } from '../services/database';
 
-type CreateInvoiceScreenNavigationProp = StackNavigationProp<MainDrawerParamList, 'CreateInvoice'>;
+type CreateInvoiceScreenNavigationProp = StackNavigationProp<RootStackParamList, 'CreateInvoice'>;
 
 interface InvoiceItem {
   id: string;

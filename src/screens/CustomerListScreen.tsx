@@ -11,10 +11,10 @@ import {
 } from 'react-native';
 import { useNavigation, useFocusEffect } from '@react-navigation/native';
 import { StackNavigationProp } from '@react-navigation/stack';
-import { MainDrawerParamList } from '../navigation/AppNavigator';
+import { RootStackParamList } from '../navigation/AppNavigator';
 import databaseService, { Customer } from '../services/database';
 
-type CustomerListScreenNavigationProp = StackNavigationProp<MainDrawerParamList, 'CustomerList'>;
+type CustomerListScreenNavigationProp = StackNavigationProp<RootStackParamList, 'CustomerList'>;
 
 export default function CustomerListScreen() {
   const navigation = useNavigation<CustomerListScreenNavigationProp>();

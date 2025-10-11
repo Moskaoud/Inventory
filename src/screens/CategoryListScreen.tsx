@@ -12,10 +12,10 @@ import {
 } from 'react-native';
 import { useNavigation, useFocusEffect } from '@react-navigation/native';
 import { StackNavigationProp } from '@react-navigation/stack';
-import { MainDrawerParamList } from '../navigation/AppNavigator';
+import { RootStackParamList } from '../navigation/AppNavigator';
 import databaseService, { Category } from '../services/database';
 
-type CategoryListScreenNavigationProp = StackNavigationProp<MainDrawerParamList, 'CategoryList'>;
+type CategoryListScreenNavigationProp = StackNavigationProp<RootStackParamList, 'CategoryList'>;
 
 export default function CategoryListScreen() {
   const navigation = useNavigation<CategoryListScreenNavigationProp>();

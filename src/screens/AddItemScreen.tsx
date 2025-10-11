@@ -13,10 +13,10 @@ import {
 import { Picker } from '@react-native-picker/picker';
 import { useNavigation } from '@react-navigation/native';
 import { StackNavigationProp } from '@react-navigation/stack';
-import { MainDrawerParamList } from '../navigation/AppNavigator';
+import { RootStackParamList } from '../navigation/AppNavigator';
 import databaseService, { Category } from '../services/database';
 
-type AddItemScreenNavigationProp = StackNavigationProp<MainDrawerParamList, 'AddItem'>;
+type AddItemScreenNavigationProp = StackNavigationProp<RootStackParamList, 'AddItem'>;
 
 export default function AddItemScreen() {
   const navigation = useNavigation<AddItemScreenNavigationProp>();

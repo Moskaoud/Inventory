@@ -12,11 +12,11 @@ import {
 } from 'react-native';
 import { useNavigation, useRoute, RouteProp } from '@react-navigation/native';
 import { StackNavigationProp } from '@react-navigation/stack';
-import { MainDrawerParamList } from '../navigation/AppNavigator';
+import { RootStackParamList } from '../navigation/AppNavigator';
 import databaseService, { Customer } from '../services/database';
 
-type EditCustomerScreenNavigationProp = StackNavigationProp<MainDrawerParamList, 'EditCustomer'>;
-type EditCustomerScreenRouteProp = RouteProp<MainDrawerParamList, 'EditCustomer'>;
+type EditCustomerScreenNavigationProp = StackNavigationProp<RootStackParamList, 'EditCustomer'>;
+type EditCustomerScreenRouteProp = RouteProp<RootStackParamList, 'EditCustomer'>;
 
 export default function EditCustomerScreen() {
   const navigation = useNavigation<EditCustomerScreenNavigationProp>();

@@ -12,10 +12,10 @@ import {
 } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import { StackNavigationProp } from '@react-navigation/stack';
-import { MainDrawerParamList } from '../navigation/AppNavigator';
+import { RootStackParamList } from '../navigation/AppNavigator';
 import databaseService from '../services/database';
 
-type AddCustomerScreenNavigationProp = StackNavigationProp<MainDrawerParamList, 'AddCustomer'>;
+type AddCustomerScreenNavigationProp = StackNavigationProp<RootStackParamList, 'AddCustomer'>;
 
 export default function AddCustomerScreen() {
   const navigation = useNavigation<AddCustomerScreenNavigationProp>();

@@ -13,11 +13,11 @@ import {
 import { Picker } from '@react-native-picker/picker';
 import { useNavigation, useRoute, RouteProp } from '@react-navigation/native';
 import { StackNavigationProp } from '@react-navigation/stack';
-import { MainDrawerParamList } from '../navigation/AppNavigator';
+import { RootStackParamList } from '../navigation/AppNavigator';
 import databaseService, { Category, Item } from '../services/database';
 
-type EditItemScreenNavigationProp = StackNavigationProp<MainDrawerParamList, 'EditItem'>;
-type EditItemScreenRouteProp = RouteProp<MainDrawerParamList, 'EditItem'>;
+type EditItemScreenNavigationProp = StackNavigationProp<RootStackParamList, 'EditItem'>;
+type EditItemScreenRouteProp = RouteProp<RootStackParamList, 'EditItem'>;
 
 export default function EditItemScreen() {
   const navigation = useNavigation<EditItemScreenNavigationProp>();

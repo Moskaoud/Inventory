@@ -11,10 +11,10 @@ import {
 } from 'react-native';
 import { useNavigation, useFocusEffect } from '@react-navigation/native';
 import { StackNavigationProp } from '@react-navigation/stack';
-import { MainDrawerParamList } from '../navigation/AppNavigator';
+import { RootStackParamList } from '../navigation/AppNavigator';
 import databaseService, { Item } from '../services/database';
 
-type ItemListScreenNavigationProp = StackNavigationProp<MainDrawerParamList, 'ItemList'>;
+type ItemListScreenNavigationProp = StackNavigationProp<RootStackParamList, 'ItemList'>;
 
 export default function ItemListScreen() {
   const navigation = useNavigation<ItemListScreenNavigationProp>();

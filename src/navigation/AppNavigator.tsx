@@ -1,7 +1,6 @@
 import React from 'react';
 import { NavigationContainer } from '@react-navigation/native';
 import { createStackNavigator } from '@react-navigation/stack';
-import { createDrawerNavigator } from '@react-navigation/drawer';
 import { useAuth } from '../context/AuthContext';
 
 // Import screens
@@ -20,10 +19,6 @@ import CreateInvoiceScreen from '../screens/CreateInvoiceScreen';
 
 export type RootStackParamList = {
   Login: undefined;
-  Main: undefined;
-};
-
-export type MainDrawerParamList = {
   Home: undefined;
   ItemList: undefined;
   AddItem: undefined;
@@ -38,63 +33,6 @@ export type MainDrawerParamList = {
 };
 
 const Stack = createStackNavigator<RootStackParamList>();
-const Drawer = createDrawerNavigator<MainDrawerParamList>();
-
-function MainDrawerNavigator() {
-  return (
-    <Drawer.Navigator
-      screenOptions={{
-        headerStyle: {
-          backgroundColor: '#2196F3',
-        },
-        headerTintColor: '#fff',
-        headerTitleStyle: {
-          fontWeight: 'bold',
-        },
-        drawerStyle: {
-          backgroundColor: '#f8f9fa',
-        },
-        drawerActiveTintColor: '#2196F3',
-        drawerInactiveTintColor: '#666',
-      }}>
-      <Drawer.Screen 
-        name="Home" 
-        component={HomeScreen}
-        options={{ title: 'Dashboard' }}
-      />
-      <Drawer.Screen 
-        name="ItemList" 
-        component={ItemListScreen}
-        options={{ title: 'Items' }}
-      />
-      <Drawer.Screen 
-        name="AddItem" 
-        component={AddItemScreen}
-        options={{ title: 'Add Item' }}
-      />
-      <Drawer.Screen 
-        name="CategoryList" 
-        component={CategoryListScreen}
-        options={{ title: 'Categories' }}
-      />
-      <Drawer.Screen 
-        name="Inventory" 
-        component={InventoryScreen}
-        options={{ title: 'Inventory' }}
-      />
-      <Drawer.Screen 
-        name="CustomerList" 
-        component={CustomerListScreen}
-        options={{ title: 'Customers' }}
-      />
-      <Drawer.Screen 
-        name="InvoiceList" 
-        component={InvoiceListScreen}
-        options={{ title: 'Invoices' }}
-      />
-    </Drawer.Navigator>
-  );
-}
 
 function AuthStack() {
   return (
@@ -117,9 +55,14 @@ function MainStack() {
         },
       }}>
       <Stack.Screen 
-        name="Main" 
-        component={MainDrawerNavigator}
-        options={{ headerShown: false }}
+        name="Home" 
+        component={HomeScreen}
+        options={{ title: 'Dashboard' }}
+      />
+      <Stack.Screen 
+        name="ItemList" 
+        component={ItemListScreen}
+        options={{ title: 'Items' }}
       />
       <Stack.Screen 
         name="AddItem" 
@@ -132,6 +75,21 @@ function MainStack() {
         options={{ title: 'Edit Item' }}
       />
       <Stack.Screen 
+        name="CategoryList" 
+        component={CategoryListScreen}
+        options={{ title: 'Categories' }}
+      />
+      <Stack.Screen 
+        name="Inventory" 
+        component={InventoryScreen}
+        options={{ title: 'Inventory' }}
+      />
+      <Stack.Screen 
+        name="CustomerList" 
+        component={CustomerListScreen}
+        options={{ title: 'Customers' }}
+      />
+      <Stack.Screen 
         name="AddCustomer" 
         component={AddCustomerScreen}
         options={{ title: 'Add Customer' }}
@@ -140,6 +98,11 @@ function MainStack() {
         name="EditCustomer" 
         component={EditCustomerScreen}
         options={{ title: 'Edit Customer' }}
+      />
+      <Stack.Screen 
+        name="InvoiceList" 
+        component={InvoiceListScreen}
+        options={{ title: 'Invoices' }}
       />
       <Stack.Screen 
         name="CreateInvoice" 

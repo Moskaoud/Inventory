@@ -11,10 +11,10 @@ import {
 } from 'react-native';
 import { useNavigation, useFocusEffect } from '@react-navigation/native';
 import { StackNavigationProp } from '@react-navigation/stack';
-import { MainDrawerParamList } from '../navigation/AppNavigator';
+import { RootStackParamList } from '../navigation/AppNavigator';
 import databaseService, { Invoice } from '../services/database';
 
-type InvoiceListScreenNavigationProp = StackNavigationProp<MainDrawerParamList, 'InvoiceList'>;
+type InvoiceListScreenNavigationProp = StackNavigationProp<RootStackParamList, 'InvoiceList'>;
 
 export default function InvoiceListScreen() {
   const navigation = useNavigation<InvoiceListScreenNavigationProp>();
